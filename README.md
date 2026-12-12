@@ -5,31 +5,35 @@ A five-year financial performance and selected risk-indicator comparison of Merc
 The project examines profitability, revenue growth, R&D investment, free cash flow and selected financial risk indicators.
 
 Repository Structure
-•	Data/Companies.csv — company lookup data
-•	Data/CompanyFinancials.csv — annual financial data (EUR million)
-•	Data/IndustrialMetrics.csv — free cash flow and net industrial liquidity data (EUR million)
-•	SQL/ — SQL Server table creation, data validation and analysis scripts
-•	Excel/ — Excel workbook containing raw data, financial analysis, charts and dashboard
+
+Data/Companies.csv — company lookup data
+Data/CompanyFinancials.csv — annual financial data (EUR million) 
+Data/IndustrialMetrics.csv — free cash flow and net industrial liquidity data (EUR million)
+SQL/ — SQL Server table creation, data validation and analysis scripts
+Excel/ — Excel workbook containing raw data, financial analysis, charts and dashboard
 
 How to Reproduce
+
 1.	Open SQL Server Management Studio.
 2.	Run 00_Create_Tables.sql to create the database and three tables.
 3.	Import the CSV files from the Data/ folder into their corresponding tables:
+
 o	Companies.csv → Companies
 o	CompanyFinancials.csv → CompanyFinancials
 o	IndustrialMetrics.csv → IndustrialMetrics
-4.	Make sure numeric columns are imported using appropriate numeric data types.
-5.	Run the remaining SQL scripts in numerical order, from 01 to 10.
+
+5.	Make sure numeric columns are imported using appropriate numeric data types.
+6.	Run the remaining SQL scripts in numerical order, from 01 to 10.
+
 CSV files use blank fields for SQL NULL values. Do not replace missing BMW metrics with zero.
 
 Table Columns
 
-Companies
-CompanyID, CompanyName, Country
-CompanyFinancials
-CompanyID, FiscalYear, Revenue, GrossProfit, EBIT, AdjustedEBIT, NetProfit, PPEInvestments, RnDExpenditure, DataNote, NetProfitContinuingOperations
-IndustrialMetrics
-CompanyID, FiscalYear, IndustrialFCF, AdjustedIndustrialFCF, NetIndustrialLiquidity, DataNote
+Companies: CompanyID, CompanyName, Country
+
+CompanyFinancials: CompanyID, FiscalYear, Revenue, GrossProfit, EBIT, AdjustedEBIT, NetProfit, PPEInvestments, RnDExpenditure, DataNote, NetProfitContinuingOperations
+
+IndustrialMetrics: CompanyID, FiscalYear, IndustrialFCF, AdjustedIndustrialFCF, NetIndustrialLiquidity, DataNote
 
 Units and Methodology
 •	All financial amounts are expressed in EUR million.
